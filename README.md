@@ -6,6 +6,16 @@ On `dew` with `OS4.0.8.0.XBNMIXM`, slot A booted with **GKI 6.6.118, BakaSU v1.0
 
 The original Dew_Recovery r2 uses the HyperOS 3 platform ramdisk. On this HyperOS 4 build, it omits Xiaomi's `android_arch_task_struct_size=1024` boot argument and supplies a `system_heap` module from a different vendor build. The corrected image uses the HyperOS 4.0.8.0 platform ramdisk and boot arguments with the existing OrangeFox recovery ramdisk. Both OrangeFox and Android booted with that combination. [Install, rollback, and build record](releases/dew-bakasu-hyperos4-20261221/README.md)
 
+The same kernel and corrected recovery also booted **Infinity-X GSI on Android 17** after a clean F2FS format. If OrangeFox reports `Unable to unmap dynamic partitions` before formatting starts, follow the matching procedure in the troubleshooting guide. [GSI boot and format recovery](docs/TROUBLESHOOTING.md#orangefox-aborts-before-formatting-data)
+
+### Build the HyperOS 4 kernel
+
+```sh
+PROFILE=hyperos4 ./build.sh all
+```
+
+The HyperOS 4 profile syncs the pinned AOSP manifest and builds a local recovery ZIP. Use the explicit profile when following the latest release. The legacy HyperOS 3 profile remains the default for existing commands. [Build and packaging guide](docs/BUILD.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+
 ## HyperOS 3 EEA vendor with ProjectInfinity-X Android 16
 
 The earlier **BakaSU + SUSFS v2.3.0 GKI 6.6.118** kernel was tested on slot A with the ProjectInfinity-X Android 16 GSI and unchanged EEA vendor `OS3.0.301.0.WBNEUXM`. Its stock-compatible kernel release is `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k`. AnyKernel3 updates the active slot's `boot` image.
@@ -42,7 +52,7 @@ Replace the filename with the actual path to your saved image; the example file 
 
 ### Build the HyperOS 3 kernel from source
 
-The repository's `build.sh` pins the kernel, BakaSU, and AnyKernel3 commits. The rest of the Android build dependencies come from the named AOSP manifest branch, which may change after this release. The [release directory](releases/dew-bakasu-20261010/) stores the exact tracked-source patches and added files for the tested build. These are the important inputs:
+The HyperOS 3 profile pins the kernel, BakaSU, and AnyKernel3 commits. Its other Android build dependencies come from the named AOSP manifest branch. The release directory stores the exact tracked-source patches and added files for the tested build. [HyperOS 3 build record](releases/dew-bakasu-20261010/)
 
 | Component | Pinned source |
 | --- | --- |
@@ -51,15 +61,15 @@ The repository's `build.sh` pins the kernel, BakaSU, and AnyKernel3 commits. The
 | SUSFS | `gki-android15-6.6` commit `a0f9c59e2243f8a5db955f4ad1686d5e0ad26e1a`; its tested source is captured in `common-added-files.tar.gz` |
 | AnyKernel3 | `osm0sis/AnyKernel3` commit `020dfeccf9d7e962a48400fc94d3e451df92eead` plus [packaging/anykernel.sh](packaging/anykernel.sh) |
 
-Use a Linux x86-64 build host with sufficient disk space (the Android/Kleaf checkout and build cache take many gigabytes), `git`, Google's `repo` launcher, `python3`, `tar`, `rsync`, `zip`, `unzip`, `sha256sum`, and the tools Kleaf installs through its manifest. Network access is needed for a fresh checkout. The script leaves existing checkouts in place and stops if a pinned Git revision does not match; it never silently upgrades the stock vendor or changes the GSI.
+Use a Linux x86-64 build host with sufficient disk space, `git`, Google's `repo` launcher, `python3`, `tar`, `zip`, `unzip`, and `sha256sum`. Network access is needed for a fresh checkout. [Build environment and commands](docs/BUILD.md)
 
 ```sh
 git clone https://github.com/0xra0/Dew_Kernel.git
 cd Dew_Kernel
 repo --version                 # install Google's repo launcher first if absent
-./build.sh prepare             # sync pinned Android source, apply recorded patches
-./build.sh build               # Kleaf //common:kernel_aarch64_dist, stamped thin LTO
-./build.sh package             # create a local recovery ZIP with the tested dew installer script
+PROFILE=hyperos3 ./build.sh prepare
+PROFILE=hyperos3 ./build.sh build
+PROFILE=hyperos3 ./build.sh package
 ```
 
 The default work and output directories are `.build/dew-6.6.118/workspace` and `.build/dew-6.6.118/output`. They can be placed on another disk:

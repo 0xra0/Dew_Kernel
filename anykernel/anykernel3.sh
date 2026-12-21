@@ -1,5 +1,6 @@
 # AnyKernel3 Ramdisk Mod Script
 # osm0sis @ xda-developers
+# Historical ReSukiSU installer for the 6.6.89 release. Current builds use packaging/.
 #
 # Device   : Xiaomi POCO C85 5G (codename: dew)
 # Kernel   : ReSukiSU GKI 6.6 + SUSFS

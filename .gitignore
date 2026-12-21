@@ -15,10 +15,17 @@ toolchain/
 bootimgs/
 *.img
 *.zip
+*.apk
 build.log
 
 # Misc
 main/
 
-# Pinned local rebuild workspace
+# Pinned local build workspaces and the output they contain
 .build/
+
+# Local Android build settings and signing material
+local.properties
+sign.properties
+*.jks
+*.keystore

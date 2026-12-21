@@ -53,7 +53,7 @@ PATH="$PWD/.repo/repo:$PATH" tools/bazel build --config=fast --config=stamp \
   //common:kernel_aarch64_dist
 ```
 
-Package the resulting `Image` with the pinned AnyKernel3 tree and the release installer. The existing repository-root `build.sh` targets the earlier HyperOS 3 release. Any newly built binary needs its own device validation.
+Package the resulting `Image` with the pinned AnyKernel3 tree and the release installer. On the current repository branch, `PROFILE=hyperos4 ./build.sh all` performs the source sync, build, and packaging steps. Any newly built binary needs its own device validation. [Current build guide](../../docs/BUILD.md)
 
 The recovery fix was a repack using Android boot header v4. The stock image supplies the header settings, platform fragment (type 1), and DTB. Dew_Recovery r2 supplies the fragment named `recovery` (type 2). The two input images were:
 
@@ -63,3 +63,7 @@ The recovery fix was a repack using Android boot header v4. The stock image supp
 | `OrangeFox-dew-minimal-r2-EXPERIMENTAL-vendor_boot.img` | `5930b9cdb30d790cb57a66cee3770c51721f7eaf1d99bca98f990f8c4b564aae` |
 
 The release image was unpacked again to compare each fragment byte-for-byte against its source. The image hash was also checked against the flashed `vendor_boot_a` partition before testing Android. [Release asset checksums](ASSET_SHA256SUMS)
+
+## Infinity-X GSI follow-up
+
+Infinity-X GSI build `1797585685` on Android 17 booted with this kernel and corrected recovery. OrangeFox initially aborted **Format Data** on stale dynamic partition aliases. After clearing the dangling aliases and retrying the built-in formatter, recovery mounted the fresh F2FS filesystem. Android then reported `sys.boot_completed=1` and mounted `/data` through its device-mapper device. [Troubleshooting and recovery procedure](../../docs/TROUBLESHOOTING.md#orangefox-aborts-before-formatting-data)

@@ -1,14 +1,14 @@
 # AnyKernel3 Ramdisk Mod Script
 # osm0sis @ xda-developers
 #
-# Device   : Xiaomi POCO C85 5G (codename: dew)
-# Kernel   : BakaSU GKI 6.6 + SUSFS
+# Device   : dew, HyperOS Global OS4.0.8.0.XBNMIXM
+# Kernel   : BakaSU v1.0.0 GKI 6.6.118 + SUSFS v2.4.0
 # Partition: /dev/block/by-name/boot  (GKI 2.0 — kernel-only boot image)
 # SoC      : MediaTek MT6768
 
 ## AnyKernel setup
 properties() { '
-kernel.string=BakaSU GKI 6.6 Kernel for POCO C85 5G (dew)
+kernel.string=BakaSU GKI 6.6.118 for dew (HyperOS 4.0.8.0 Global)
 do.devicecheck=1
 do.modules=0
 do.systemless=1
@@ -19,7 +19,7 @@ device.name2=dew_global
 device.name3=POCO_C85
 device.name4=dew_in
 device.name5=
-supported.versions=14-16
+supported.versions=14-17
 supported.patchlevels=
 '; }
 
