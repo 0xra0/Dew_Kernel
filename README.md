@@ -1,10 +1,16 @@
-# Dew Kernel for POCO C85 5G (`dew`)
+# Dew Kernel for `dew`
 
-This repository records the **tested BakaSU + SUSFS v2.3.0 GKI 6.6.118** kernel for POCO C85 5G. The tested phone runs the existing ProjectInfinity-X Android 16 GSI with unchanged EEA vendor `OS3.0.301.0.WBNEUXM`. The kernel's release string is `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k`, matching the stock vendor module ABI. The AnyKernel3 package patches the active slot's `boot` image; it does not replace vendor, `vendor_boot`, or the GSI.
+## HyperOS 4.0.8.0 Global, Android 17
 
-Only this firmware/GSI combination and **slot A** have been tested. A successful recovery flash alone does not establish that Android will boot. Check the device codename, current slot, and firmware before proceeding.
+On `dew` with `OS4.0.8.0.XBNMIXM`, slot A booted with **GKI 6.6.118, BakaSU v1.0.0 (35341), and SUSFS v2.4.0**. The release includes the kernel ZIP, the matching publisher-signed manager, and an OS4-specific Dew_Recovery image. [HyperOS 4 release](https://github.com/0xra0/Dew_Kernel/releases/tag/v6.6.118-hyperos4-20261221)
 
-## Downloads
+The original Dew_Recovery r2 uses the HyperOS 3 platform ramdisk. On this HyperOS 4 build, it omits Xiaomi's `android_arch_task_struct_size=1024` boot argument and supplies a `system_heap` module from a different vendor build. The corrected image uses the HyperOS 4.0.8.0 platform ramdisk and boot arguments with the existing OrangeFox recovery ramdisk. Both OrangeFox and Android booted with that combination. [Install, rollback, and build record](releases/dew-bakasu-hyperos4-20261221/README.md)
+
+## HyperOS 3 EEA vendor with ProjectInfinity-X Android 16
+
+The earlier **BakaSU + SUSFS v2.3.0 GKI 6.6.118** kernel was tested on slot A with the ProjectInfinity-X Android 16 GSI and unchanged EEA vendor `OS3.0.301.0.WBNEUXM`. Its stock-compatible kernel release is `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k`. AnyKernel3 updates the active slot's `boot` image.
+
+### Downloads
 
 The [v6.6.118-20261010 release](https://github.com/0xra0/Dew_Kernel/releases/tag/v6.6.118-20261010) contains:
 
@@ -14,7 +20,7 @@ The [v6.6.118-20261010 release](https://github.com/0xra0/Dew_Kernel/releases/tag
 
 Verify downloads with `sha256sum -c ASSET_SHA256SUMS` in the directory containing all three files. The release record at [releases/dew-bakasu-20261010/README.md](releases/dew-bakasu-20261010/README.md) contains source revisions, patches, checksums, validation, and the tested backup path.
 
-## Install on the tested setup
+### Install on the tested setup
 
 1. Confirm the phone is `dew`, the bootloader is unlocked, Android boots normally, and the vendor is still `OS3.0.301.0.WBNEUXM`. Back up important data. In Android, run `adb shell getprop ro.product.vendor.device`, `adb shell getprop ro.vendor.build.fingerprint`, and `adb reboot bootloader`; in bootloader fastboot, run `fastboot devices` and `fastboot getvar current-slot`. Record the slot.
 2. Keep a **known-working image of that phone's active `boot` partition** before changing the kernel, and copy it to your computer. If you already have root or a recovery that can read `boot`, back up the active slot and verify the saved image is nonempty. Alternatively, keep the `boot.img` from the exact firmware currently installed **only if you know that image boots your current setup**. A matching vendor version alone does not prove that the firmware image matches a modified GSI boot setup. The backup in the release record belongs to one tested phone and must not be used as another phone's rollback image. Do not flash if you have no verified rollback image.
@@ -23,7 +29,7 @@ Verify downloads with `sha256sum -c ASSET_SHA256SUMS` in the directory containin
 
 Do not use fastbootd for a `boot` or `vendor_boot` rollback. Do not flash the kernel ZIP or the backup image to `vendor_boot`. No userdata wipe is needed to reverse this kernel change.
 
-### Rollback after a kernel boot loop
+#### Rollback after a kernel boot loop
 
 Enter **bootloader fastboot** with Power + Volume Down, connect USB, and check `fastboot devices`, `fastboot getvar is-userspace`, and `fastboot getvar current-slot`. Continue only with `is-userspace: no` and the same slot recorded before installation. If that slot was `a`, restore **your own verified, known-working slot-A image**:
 
@@ -34,7 +40,7 @@ fastboot reboot
 
 Replace the filename with the actual path to your saved image; the example file is not supplied by this repository. For another slot, use **that phone and slot's own** known-working `boot` image. If the current slot differs from the one recorded before installation, determine why before writing anything. A module-related boot loop may be recoverable through BakaSU module safe mode (press and release Volume Down at least three times after the first boot screen), then remove the offending module.
 
-## Build the kernel from source
+### Build the HyperOS 3 kernel from source
 
 The repository's `build.sh` pins the kernel, BakaSU, and AnyKernel3 commits. The rest of the Android build dependencies come from the named AOSP manifest branch, which may change after this release. The [release directory](releases/dew-bakasu-20261010/) stores the exact tracked-source patches and added files for the tested build. These are the important inputs:
 
@@ -64,7 +70,7 @@ WORKSPACE=/mnt/sata/dew-build/workspace OUTPUT=/mnt/sata/dew-build/output ./buil
 
 The script checks the built `Image` for the exact stock-compatible release string before packaging and checks the ZIP archive. The new ZIP is named `BakaSU-dew-GKI6.6.118-SUSFS-AnyKernel3-local.zip`. **A rebuild is a new binary, not the phone-tested release asset**; compare its ABI and test it with a rollback image before using it. Do not flash a raw Kleaf `Image` or a newly generated standalone `boot.img` to this phone.
 
-### Building the manager APK
+#### Building the HyperOS 3 manager APK
 
 The released APK is the tested manager. Its source is the same pinned BakaSU revision with [BakaSU-manager.patch](releases/dew-bakasu-20261010/BakaSU-manager.patch). The manager uses Android Gradle, Rust/Cargo, Android SDK/NDK, and a signing key. For an independent build, use a separate checkout and apply the recorded manager patch:
 
