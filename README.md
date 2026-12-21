@@ -8,6 +8,8 @@ The original Dew_Recovery r2 uses the HyperOS 3 platform ramdisk. On this HyperO
 
 The same kernel and corrected recovery also booted **Infinity-X GSI on Android 17** after a clean F2FS format. If OrangeFox reports `Unable to unmap dynamic partitions` before formatting starts, follow the matching procedure in the troubleshooting guide. [GSI boot and format recovery](docs/TROUBLESHOOTING.md#orangefox-aborts-before-formatting-data)
 
+If Wi-Fi is unavailable and Settings hangs on the HyperOS 4 build, check the boot log for `rfkill: exports protected symbol rfkill_alloc`. The optional BakaSU module supplies the matching signed driver at startup. [Wi-Fi fix and installation](docs/WIFI.md)
+
 ### Build the HyperOS 4 kernel
 
 ```sh

@@ -9,6 +9,7 @@
 | OrangeFox says `Unable to unmap dynamic partitions` | Whether `/tmp/recovery.log` shows the failure before `make_f2fs` |
 | New GSI stays at its boot animation | Whether the GSI needs a clean userdata format and whether the previous boot logged a kernel crash |
 | Android boots but BakaSU shows no root | Manager package, version, and signing certificate |
+| Wi-Fi cannot turn on and Settings hangs | Whether the kernel rejected `rfkill.ko` in the early boot log |
 
 ## Build fails before packaging
 
@@ -63,3 +64,7 @@ The cleanup removes temporary device links under `/dev`. A permanent fix for the
 ## BakaSU Manager does not show root or SUSFS
 
 For the HyperOS 4 release, use BakaSU Manager v1.0.0 (35341) for arm64. A locally built APK using the debug signing key has a different certificate. If Android rejects an update because the installed package has another signing key, use a matching package or export what you need before removing the older manager. A beta update prompt for build `35348` does not require a kernel change. [Verified manager download](https://github.com/0xra0/Dew_Kernel/releases/tag/v6.6.118-hyperos4-20261221)
+
+## Wi-Fi cannot turn on and Settings hangs
+
+On the tested Infinity-X GSI, the early boot log showed `rfkill: exports protected symbol rfkill_alloc`, followed by unresolved `cfg80211` symbols in `wlan_drv_gen4m_6768`. The custom kernel rejected the stock `rfkill` module's signing key for its protected GKI exports. Android's Wi-Fi service then timed out while Settings was waiting for it. The matching signed driver and its dependency must load before the vendor WLAN startup. [Wi-Fi diagnosis, module install, and rollback](WIFI.md)

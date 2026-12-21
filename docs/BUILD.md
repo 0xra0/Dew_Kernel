@@ -58,3 +58,7 @@ The mobile APK is written under `mobile/build/outputs/apk/release/`. Upstream's 
 ## Recovery companion
 
 The kernel builder produces the AnyKernel3 ZIP. Use the corrected `vendor_boot` from the HyperOS 4 release when you need OrangeFox on `OS4.0.8.0.XBNMIXM`. Its build record identifies the exact stock platform ramdisk, DTB and command line, and the original r2 recovery fragment. For full OrangeFox source builds and their prerequisites, use the companion repository. [HyperOS 4 recovery repack](../releases/dew-bakasu-hyperos4-20261221/README.md#source-and-recovery-build-record) · [Dew_Recovery build notes](https://github.com/0xra0/Dew_Recovery/blob/main/BUILD-NOTES.md)
+
+## Build the optional Wi-Fi module
+
+The Wi-Fi ZIP is a separate BakaSU package for the HyperOS 4 kernel. Repackage it with `rfkill.ko` from the same Kleaf build as the `Image` you will run, since a fresh build can generate a different module-signing key. [Wi-Fi module source and build steps](WIFI.md#build-the-wi-fi-zip)

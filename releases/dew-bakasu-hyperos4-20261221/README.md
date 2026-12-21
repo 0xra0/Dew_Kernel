@@ -67,3 +67,5 @@ The release image was unpacked again to compare each fragment byte-for-byte agai
 ## Infinity-X GSI follow-up
 
 Infinity-X GSI build `1797585685` on Android 17 booted with this kernel and corrected recovery. OrangeFox initially aborted **Format Data** on stale dynamic partition aliases. After clearing the dangling aliases and retrying the built-in formatter, recovery mounted the fresh F2FS filesystem. Android then reported `sys.boot_completed=1` and mounted `/data` through its device-mapper device. [Troubleshooting and recovery procedure](../../docs/TROUBLESHOOTING.md#orangefox-aborts-before-formatting-data)
+
+The optional `Dew-signed-WiFi-OS4.0.8.0-v1.0.0.zip` fixes the separate Wi-Fi startup failure seen on that setup. Install it from BakaSU Manager. The ZIP and its checksum are release assets. [Wi-Fi fix](../../docs/WIFI.md) · [Wi-Fi SHA-256](WIFI_SHA256SUMS)

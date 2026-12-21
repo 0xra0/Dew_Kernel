@@ -1,0 +1,6 @@
+id=dew_signed_wifi
+name=Dew signed Wi-Fi dependencies
+version=1.0.0
+versionCode=1
+author=Dew Kernel
+description=Loads the matching kernel-signed rfkill and stock cfg80211 before WLAN starts on dew OS4.0.8.0.XBNMIXM.
